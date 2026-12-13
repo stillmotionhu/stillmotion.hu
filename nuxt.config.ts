@@ -25,6 +25,15 @@ export default defineNuxtConfig({
     "~/assets/css/variables.css",
     "~/assets/css/main.css",
   ],
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: "@use '~/assets/css/_breakpoints.scss' as *;",
+        },
+      },
+    },
+  },
   app: {
     rootAttrs: {
       id: "stillmotionAppRoot",
