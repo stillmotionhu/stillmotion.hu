@@ -1,0 +1,8 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--sans-serif-font), sans-serif;
+  font-size: 16px;
+}

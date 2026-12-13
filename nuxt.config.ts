@@ -1,6 +1,28 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  modules: ["@nuxt/fonts"],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   ssr: false,
+  fonts: {
+    families: [
+      {
+        name: "Jost",
+        weights: ["400 700"],
+        provider: "google",
+        global: true,
+      },
+      {
+        name: "Playfair Display",
+        weights: ["400 700"],
+        provider: "google",
+        global: true,
+      },
+    ],
+  },
+  css: [
+    "~/assets/css/normalize.css",
+    "~/assets/css/variables.css",
+    "~/assets/css/main.css",
+  ],
 });
