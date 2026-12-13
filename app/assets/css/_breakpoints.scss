@@ -1,3 +1,5 @@
+@use "sass:map";
+
 // Declare our breakpoints, the SCSS mixin will work with these data.
 $breakpoints: (
   "sm": 767px,
@@ -7,8 +9,8 @@ $breakpoints: (
 
 // Mixing to manage responsive breakpoints.
 @mixin bp($breakpoint) {
-  @if map-has-key($breakpoints, $breakpoint) {
-    @media only screen and (max-width: map-get($breakpoints, $breakpoint)) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media only screen and (max-width: map.get($breakpoints, $breakpoint)) {
       @content;
     }
   } @else {
