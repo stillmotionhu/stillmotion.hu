@@ -1,1 +1,3 @@
-<template>stillmotion.hu</template>
+<template>
+  <NuxtLayout>stillmotion.hu</NuxtLayout>
+</template>

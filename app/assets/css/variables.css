@@ -2,4 +2,7 @@
   /* FONTS */
   --sans-serif-font: "Jost";
   --serif-font: "Playfair Display";
+
+  /* LAYOUT */
+  --container-width: 80%;
 }
