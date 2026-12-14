@@ -169,7 +169,7 @@ onUnmounted(() => window.removeEventListener("scroll", handleScroll));
     justify-content: flex-start;
     gap: 16px;
     width: 100svw;
-    height: 100svh;
+    height: 100dvh;
     margin: 0;
     padding: 0 calc((100svw - var(--container-width)) / 2);
     list-style: none;
