@@ -3,12 +3,15 @@ const navbar: Ref<NavbarState> = useNavbar();
 
 const sectionsRef: Readonly<ShallowRef<HTMLDivElement | null>> =
   useTemplateRef("sections");
+const latestSectionsTopOffset: Ref<number | undefined> = ref<number>();
 const ticking: Ref<boolean> = ref<boolean>(false);
 
 const handleScroll = (): void => {
-  if (ticking.value) {
+  if (ticking.value || !sectionsRef.value) {
     return;
   }
+
+  latestSectionsTopOffset.value = sectionsRef.value.getBoundingClientRect().top;
 
   requestAnimationFrame(() => scrollUpdate());
   ticking.value = true;
@@ -17,12 +20,11 @@ const handleScroll = (): void => {
 const scrollUpdate = (): void => {
   ticking.value = false;
 
-  if (!sectionsRef.value) {
+  if (!(sectionsRef.value && latestSectionsTopOffset.value)) {
     return;
   }
 
-  navbar.value.shouldFillBackground =
-    sectionsRef.value.getBoundingClientRect().top <= 0;
+  navbar.value.shouldFillBackground = latestSectionsTopOffset.value <= 0;
 };
 
 onBeforeMount(() => {
