@@ -15,11 +15,6 @@
   &__container {
     display: flex;
     flex-direction: column;
-    align-items: center;
-  }
-
-  &__body {
-    width: var(--container-width);
   }
 }
 </style>

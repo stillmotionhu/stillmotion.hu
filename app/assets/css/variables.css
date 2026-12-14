@@ -1,13 +1,13 @@
 :root {
   /* COLORS */
-  --background: #edd892;
+  --background: #f0ece0;
   --foreground: #0e100f;
-  --primary-color: #3e5641;
+  --primary-color: #f34747;
 
   /* FONTS */
   --sans-serif-font: "Jost";
   --serif-font: "Playfair Display";
 
   /* LAYOUT */
-  --container-width: 80%;
+  --container-width: 90%;
 }
