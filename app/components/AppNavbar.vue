@@ -1,32 +1,11 @@
 <script setup lang="ts">
 import { ROUTES } from "~/constants/routes";
 
-const route = useRoute();
-
-const isOpen: Ref<boolean> = ref(false);
-const shouldFillBackground: Ref<boolean> = ref(false);
+const navbar: Ref<NavbarState> = useNavbar();
 
 const toggleMenu = (): void => {
-  isOpen.value = !isOpen.value;
+  navbar.value.isOpen = !navbar.value.isOpen;
 };
-
-const closeMenu = (): void => {
-  isOpen.value = false;
-};
-
-const handleScroll = (event: Event): void => {
-  if (!window.visualViewport) {
-    return;
-  }
-
-  shouldFillBackground.value =
-    window.visualViewport.pageTop >= window.visualViewport.height;
-};
-
-watch(route, () => closeMenu(), { deep: true, immediate: true });
-
-onMounted(() => window.addEventListener("scroll", handleScroll));
-onUnmounted(() => window.removeEventListener("scroll", handleScroll));
 </script>
 
 <script setup lang="ts"></script>
@@ -34,8 +13,8 @@ onUnmounted(() => window.removeEventListener("scroll", handleScroll));
 <template>
   <nav
     class="navbar"
-    :data-is-open="isOpen"
-    :data-should-fill-background="shouldFillBackground"
+    :data-is-open="navbar.isOpen"
+    :data-should-fill-background="navbar.shouldFillBackground"
   >
     <div class="navbar__container">
       <div class="navbar__brand">

@@ -1,8 +1,36 @@
+<script setup lang="ts">
+const navbar: Ref<NavbarState> = useNavbar();
+
+const sectionsRef: Readonly<ShallowRef<HTMLDivElement | null>> =
+  useTemplateRef("sections");
+
+const handleScroll = () => {
+  if (!sectionsRef.value) {
+    return;
+  }
+
+  navbar.value.shouldFillBackground =
+    sectionsRef.value.getBoundingClientRect().top <= 0;
+};
+
+onBeforeMount(() => {
+  navbar.value.shouldFillBackground = false;
+
+  window.addEventListener("scroll", handleScroll);
+});
+
+onBeforeUnmount(() => {
+  navbar.value.shouldFillBackground = true;
+
+  window.removeEventListener("scroll", handleScroll);
+});
+</script>
+
 <template>
   <AppContainer>
     <SectionHero />
 
-    <div class="app__sections">
+    <div ref="sections" class="app__sections">
       <div class="app__sections__container">
         <SectionAboutUs />
       </div>
