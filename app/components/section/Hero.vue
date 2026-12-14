@@ -33,8 +33,8 @@
   top: 0;
   left: 0;
   display: flex;
-  width: 100dvw;
-  height: 100dvh;
+  width: 100svw;
+  height: 100svh;
   padding: 64px 0;
   background-color: var(--primary-color);
   z-index: 0;

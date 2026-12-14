@@ -13,7 +13,7 @@
 <style lang="scss">
 .app__sections {
   position: absolute;
-  top: 100dvh;
+  top: 100svh;
   width: 100%;
   background-color: var(--background);
 
