@@ -11,10 +11,8 @@
 </template>
 
 <style lang="scss">
-.app {
-  &__container {
-    display: flex;
-    flex-direction: column;
-  }
+.app__container {
+  display: flex;
+  flex-direction: column;
 }
 </style>
