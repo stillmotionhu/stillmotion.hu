@@ -2,6 +2,7 @@
 import { ROUTES } from "~/constants/routes";
 
 const navbar: Ref<NavbarState> = useNavbar();
+const loader: Ref<LoaderState> = useLoader();
 
 const toggleMenu = (): void => {
   navbar.value.isOpen = !navbar.value.isOpen;
@@ -15,6 +16,7 @@ const toggleMenu = (): void => {
     class="navbar"
     :data-is-open="navbar.isOpen"
     :data-should-fill-background="navbar.shouldFillBackground"
+    :data-waiting-for-animation="!loader.hasAnimationEnded"
   >
     <div class="navbar__container">
       <div class="navbar__brand">
@@ -48,6 +50,12 @@ const toggleMenu = (): void => {
 </template>
 
 <style lang="scss">
+@keyframes navbar-reveal {
+  from {
+    transform: translateY(-64px);
+  }
+}
+
 .navbar {
   position: fixed;
   top: 0;
@@ -60,9 +68,19 @@ const toggleMenu = (): void => {
   width: 100%;
   background-color: transparent;
   z-index: 998;
+  visibility: hidden;
 
   &[data-should-fill-background="true"] {
     background-color: var(--background);
+  }
+
+  &[data-waiting-for-animation="false"] {
+    visibility: visible;
+    animation-name: navbar-reveal;
+    animation-duration: 0.85s;
+    animation-timing-function: cubic-bezier(0.59, 0.66, 0.12, 1);
+    animation-fill-mode: backwards;
+    animation-delay: 0.2s;
   }
 
   &__container {

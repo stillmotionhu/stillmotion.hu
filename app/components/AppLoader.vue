@@ -1,9 +1,21 @@
 <script setup lang="ts">
-const shouldSlideUp: Ref<boolean> = ref(true);
+const loader: Ref<LoaderState> = useLoader();
+
+const handleAnimationEnd = (event: AnimationEvent): void => {
+  if (event.animationName !== "loader-slide-up") {
+    return;
+  }
+
+  loader.value.hasAnimationEnded = true;
+};
 </script>
 
 <template>
-  <div class="app__loader" :data-should-slide-up="shouldSlideUp">
+  <div
+    class="app__loader"
+    :data-should-slide-up="loader.shouldSlideUp"
+    @animationend="handleAnimationEnd"
+  >
     <div class="app__loader__container">
       <div class="app__loader__brand">
         <span

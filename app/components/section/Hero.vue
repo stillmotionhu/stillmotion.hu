@@ -1,11 +1,24 @@
+<script setup lang="ts">
+const loader: Ref<LoaderState> = useLoader();
+</script>
+
 <template>
-  <AppSection id="Hero">
+  <AppSection id="Hero" :data-waiting-for-animation="!loader.hasAnimationEnded">
     <div class="hero__container">
       <div class="hero__row">
         <div class="hero__row__container">
-          <span class="hero__description">
-            Brand-, portré- és rendezvényfotózás.
-          </span>
+          <div class="hero__description">
+            <span
+              v-for="(
+                word, index
+              ) in 'Brand-, portré- és rendezvényfotózás.'.split(' ')"
+              :key="word"
+              class="hero__description__word"
+              :style="`--i: ${index}`"
+            >
+              {{ word }}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -16,7 +29,7 @@
               v-for="(letter, index) in Array.from('stillmotion')"
               :key="index"
               class="hero__brand__letter"
-              :style="'--i: ' + index"
+              :style="`--i: ${index}`"
             >
               {{ letter }}
             </span>
@@ -28,6 +41,38 @@
 </template>
 
 <style lang="scss">
+@keyframes hero-draw-line {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes hero-description-word-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(4deg) scale(1.05);
+    filter: blur(100%px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-brand-letter-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-brand-letter-reveal-y-offset)) scale(1.15);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .app__section#Hero {
   position: fixed;
   top: 0;
@@ -55,53 +100,112 @@
     mix-blend-mode: multiply;
     pointer-events: none;
   }
+}
 
-  .hero {
-    &__container {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-      width: 100%;
+.hero {
+  &__container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+  }
+
+  &__row {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding-top: 64px;
+
+    @include bp("md") {
+      padding-top: 32px;
     }
 
-    &__row {
-      position: relative;
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      padding-top: 64px;
+    &::before {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--foreground);
+
+      .app__section#Hero[data-waiting-for-animation="false"] & {
+        animation-name: hero-draw-line;
+        animation-duration: 0.75s;
+        animation-timing-function: cubic-bezier(0.86, 0.13, 0.47, 0.95);
+        animation-fill-mode: forwards;
+      }
+    }
+
+    .app__section#Hero[data-waiting-for-animation="false"]
+      &:nth-child(1)::before {
+      animation-delay: 0;
+    }
+
+    .app__section#Hero[data-waiting-for-animation="false"]
+      &:nth-child(2)::before {
+      animation-delay: 0.1s;
+    }
+
+    &__container {
+      width: var(--container-width);
+    }
+  }
+
+  &__description {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.1rem;
+    font-size: clamp(1rem, 10vw, 5rem);
+    font-weight: 400;
+    font-style: italic;
+
+    &__word {
+      display: inline-block;
+      visibility: hidden;
+
+      .app__section#Hero[data-waiting-for-animation="false"] & {
+        visibility: visible;
+        animation-name: hero-description-word-reveal;
+        animation-duration: 0.85s;
+        animation-timing-function: cubic-bezier(0.3, 1.6, 0.6, 1);
+        animation-fill-mode: both;
+        animation-delay: calc(0.1s + var(--i) * 0.08s);
+      }
+    }
+  }
+
+  &__brand {
+    font-family: var(--serif-font), serif;
+    font-size: clamp(1rem, 10vw, 40rem);
+    font-weight: 800;
+
+    &__letter {
+      display: inline-block;
+      visibility: hidden;
+
+      --hero-brand-letter-reveal-y-offset: 96px;
 
       @include bp("md") {
-        padding-top: 32px;
+        --hero-brand-letter-reveal-y-offset: 48px;
       }
 
-      &::before {
-        content: "";
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background-color: var(--foreground);
+      @include bp("sm") {
+        --hero-brand-letter-reveal-y-offset: 32px;
       }
 
-      &__container {
-        width: var(--container-width);
+      .app__section#Hero[data-waiting-for-animation="false"] & {
+        visibility: visible;
+        animation-name: hero-brand-letter-reveal;
+        animation-duration: 0.65s;
+        animation-timing-function: cubic-bezier(0.3, 1.6, 0.6, 1);
+        animation-fill-mode: both;
+        animation-delay: calc(0.15s + var(--i) * 0.04s);
       }
-    }
-
-    &__description {
-      font-size: clamp(1rem, 10vw, 5rem);
-      font-weight: 400;
-      font-style: italic;
-    }
-
-    &__brand {
-      font-family: var(--serif-font), serif;
-      font-size: clamp(1rem, 10vw, 40rem);
-      font-weight: 800;
     }
   }
 }
