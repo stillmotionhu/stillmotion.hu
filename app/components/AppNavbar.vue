@@ -15,7 +15,11 @@ const closeMenu = (): void => {
 };
 
 const handleScroll = (event: Event): void => {
-  shouldFillBackground.value = window.scrollY >= window.innerHeight;
+  if (!window.visualViewport) {
+    return;
+  }
+
+  shouldFillBackground.value = window.scrollY >= window.visualViewport.height;
 };
 
 watch(route, () => closeMenu(), { deep: true, immediate: true });
