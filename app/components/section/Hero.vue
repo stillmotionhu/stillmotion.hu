@@ -39,6 +39,10 @@
   background-color: var(--primary-color);
   z-index: 0;
 
+  @include bp("md") {
+    padding-bottom: 32px;
+  }
+
   &::after {
     content: "";
     position: absolute;
@@ -67,6 +71,10 @@
       flex-direction: row;
       justify-content: center;
       padding-top: 64px;
+
+      @include bp("md") {
+        padding-top: 32px;
+      }
 
       &::before {
         content: "";

@@ -9,5 +9,6 @@
   font-family: var(--serif-font), serif;
   font-size: 3.5rem;
   font-weight: 600;
+  margin: 0;
 }
 </style>
