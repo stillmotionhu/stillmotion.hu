@@ -110,6 +110,7 @@ onUnmounted(() => window.removeEventListener("scroll", handleScroll));
     border: 0;
     padding: 0;
     background-color: transparent;
+    color: var(--foreground);
     cursor: pointer;
 
     &__container {
