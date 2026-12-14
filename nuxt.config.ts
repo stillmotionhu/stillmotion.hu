@@ -17,7 +17,7 @@ export default defineNuxtConfig({
     families: [
       {
         name: "Jost",
-        weights: ["400 700"],
+        weights: ["200 700"],
         provider: "google",
         global: true,
       },

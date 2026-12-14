@@ -54,7 +54,7 @@ const shouldSlideUp: Ref<boolean> = ref(true);
   justify-content: center;
   align-items: center;
   width: 100svw;
-  height: 100dvh;
+  height: 100svh;
   background-color: var(--foreground);
   z-index: 999;
 
