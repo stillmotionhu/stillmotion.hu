@@ -1,3 +1,7 @@
 <template>
-  <NuxtLayout>stillmotion.hu</NuxtLayout>
+  <AppLoader />
+
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>

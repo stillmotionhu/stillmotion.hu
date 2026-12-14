@@ -1,4 +1,9 @@
 :root {
+  /* COLORS */
+  --background: #edd892;
+  --foreground: #0e100f;
+  --primary-color: #3e5641;
+
   /* FONTS */
   --sans-serif-font: "Jost";
   --serif-font: "Playfair Display";
