@@ -202,11 +202,13 @@ onUnmounted(() => window.removeEventListener("scroll", handleScroll));
       font-size: 4rem;
       font-weight: 300;
       text-transform: uppercase;
+      visibility: hidden;
       opacity: 0;
       transform: translateY(-16px) scale(1.15);
       transition:
-        transform 0.6s cubic-bezier(0.4, 0.01, 0.165, 0.99),
-        opacity 0.35s ease-in-out;
+        visibility 0.6s,
+        opacity 0.35s ease-in-out,
+        transform 0.6s cubic-bezier(0.4, 0.01, 0.165, 0.99);
       transition-delay: calc(0.4s - var(--i) * 0.07s);
 
       @include bp("lg") {
@@ -219,6 +221,7 @@ onUnmounted(() => window.removeEventListener("scroll", handleScroll));
       }
 
       .navbar[data-is-open="true"] & {
+        visibility: visible;
         opacity: 1;
         transform: translateY(0) scale(1);
         transition-delay: calc(0.2s + var(--i) * 0.07s);
