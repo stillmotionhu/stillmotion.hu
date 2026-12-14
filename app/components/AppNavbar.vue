@@ -19,7 +19,8 @@ const handleScroll = (event: Event): void => {
     return;
   }
 
-  shouldFillBackground.value = window.scrollY >= window.visualViewport.height;
+  shouldFillBackground.value =
+    window.visualViewport.pageTop >= window.visualViewport.height;
 };
 
 watch(route, () => closeMenu(), { deep: true, immediate: true });
