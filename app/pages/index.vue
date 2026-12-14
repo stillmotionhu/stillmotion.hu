@@ -24,7 +24,7 @@ const scrollUpdate = (): void => {
     return;
   }
 
-  navbar.value.shouldFillBackground = latestSectionsTopOffset.value <= 0;
+  navbar.value.shouldFillBackground = latestSectionsTopOffset.value <= -10;
 };
 
 onBeforeMount(() => {
