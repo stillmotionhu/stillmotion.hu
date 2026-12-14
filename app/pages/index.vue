@@ -3,8 +3,20 @@ const navbar: Ref<NavbarState> = useNavbar();
 
 const sectionsRef: Readonly<ShallowRef<HTMLDivElement | null>> =
   useTemplateRef("sections");
+const ticking: Ref<boolean> = ref<boolean>(false);
 
-const handleScroll = () => {
+const handleScroll = (): void => {
+  if (ticking.value) {
+    return;
+  }
+
+  requestAnimationFrame(() => scrollUpdate());
+  ticking.value = true;
+};
+
+const scrollUpdate = (): void => {
+  ticking.value = false;
+
   if (!sectionsRef.value) {
     return;
   }
