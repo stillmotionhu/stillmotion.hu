@@ -5,7 +5,7 @@ const loader: Ref<LoaderState> = useLoader();
 <template>
   <AppSection id="Hero" :data-waiting-for-animation="!loader.hasAnimationEnded">
     <div class="hero__container">
-      <div class="hero__row">
+      <div class="hero__row hero__row--description">
         <div class="hero__row__container">
           <div class="hero__description">
             <span
@@ -22,7 +22,7 @@ const loader: Ref<LoaderState> = useLoader();
         </div>
       </div>
 
-      <div class="hero__row">
+      <div class="hero__row hero__row--brand">
         <div class="hero__row__container">
           <div class="hero__brand">
             <span

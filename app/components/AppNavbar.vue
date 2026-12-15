@@ -176,6 +176,12 @@ const toggleMenu = (): void => {
     padding: 0 calc((100svw - var(--container-width)) / 2);
     list-style: none;
     z-index: -1;
+    visibility: hidden;
+    transition: visibility 1s;
+
+    .navbar[data-is-open="true"] & {
+      visibility: visible;
+    }
 
     &::before {
       content: "";
@@ -200,11 +206,9 @@ const toggleMenu = (): void => {
       font-size: 4rem;
       font-weight: 300;
       text-transform: uppercase;
-      visibility: hidden;
       opacity: 0;
       transform: translateY(-16px) scale(1.15);
       transition:
-        visibility 0.6s,
         opacity 0.35s ease-in-out,
         transform 0.6s cubic-bezier(0.4, 0.01, 0.165, 0.99);
       transition-delay: calc(0.4s - var(--i) * 0.07s);
@@ -219,7 +223,6 @@ const toggleMenu = (): void => {
       }
 
       .navbar[data-is-open="true"] & {
-        visibility: visible;
         opacity: 1;
         transform: translateY(0) scale(1);
         transition-delay: calc(0.2s + var(--i) * 0.07s);
